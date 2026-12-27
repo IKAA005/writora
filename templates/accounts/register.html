@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Join Writora{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h1>Begin Your Story.</h1>
+
+        <p class="auth-subtitle">
+            Create an account and become part
+            of the Writora community.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="auth-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-bottom">
+            Already a member?
+            <a href="{% url 'login' %}">Sign in</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Story | Writora{% endblock %}
+
+{% block content %}
+
+<div class="editor-container">
+
+    <div class="editor-card" style="text-align:center;">
+
+        <p class="eyebrow">STORY MANAGEMENT</p>
+
+        <h1>Delete Your Story?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ blog.title }}</strong>?
+        </p>
+
+        <p>This action cannot be undone.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="reject-btn">
+                Yes, Delete Story
+            </button>
+
+            <a href="{% url 'my_blogs' %}"
+               class="profile-back">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard | Writora{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <p class="eyebrow">YOUR CREATIVE SPACE</p>
+
+            <h1>Welcome back, {{ user.username }}.</h1>
+
+            <p>Every great story begins with a single word.</p>
+        </div>
+
+        <a href="/blog/create/" class="create-btn">
+            + Write a Story
+        </a>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Stories</span>
+            <h2>{{ total_blogs }}</h2>
+            <p>Your published journey</p>
+        </div>
+
+        <div class="stat-card approved">
+            <span>Approved</span>
+            <h2>{{ approved_blogs }}</h2>
+            <p>Stories live on Writora</p>
+        </div>
+
+        <div class="stat-card pending">
+            <span>Pending</span>
+            <h2>{{ pending_blogs }}</h2>
+            <p>Waiting for review</p>
+        </div>
+
+        <div class="stat-card rejected">
+            <span>Rejected</span>
+            <h2>{{ rejected_blogs }}</h2>
+            <p>Needs attention</p>
+        </div>
+
+        <div class="stat-card">
+             <h3>Total Likes</h3>
+            <h2>{{ total_likes }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Comments</h3>
+            <h2>{{ total_comments }}</h2>
+        </div>
+    </div>
+
+    <div class="recent-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h2>Recent Stories</h2>
+            </div>
+        </div>
+
+        {% for blog in recent_blogs %}
+
+            <div class="story-row">
+
+                <div>
+                    <h3>{{ blog.title }}</h3>
+
+                    <p>{{ blog.category }}</p>
+
+                    <small>
+                        {{ blog.created_at|date:"d M Y" }}
+                    </small>
+                </div>
+
+                <span class="status {{ blog.status }}">
+                    {{ blog.get_status_display }}
+                </span>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>Your story starts here.</h3>
+
+                <p>
+                    You haven't submitted any stories yet.
+                    Start writing your first blog!
+                </p>
+
+                <a href="/blog/create/" class="create-btn">
+                    Create Your First Story
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+{% endblock %}

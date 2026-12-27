@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Notifications | Writora{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-heading">
+        <p class="eyebrow">YOUR UPDATES</p>
+        <h1>Notifications</h1>
+        <p>Stay updated about your stories.</p>
+    </div>
+
+    <div class="notification-list">
+
+        {% for notification in notifications %}
+
+        {% if not notification.is_read %}
+            <form method="POST"
+                  action="{% url 'mark_notification_read' notification.id %}">
+                {% csrf_token %}
+                <button type="submit">Mark as Read</button>
+            </form>
+        {% else %}
+            <small>Read</small>
+        {% endif %}
+
+        <div class="notification-card">
+
+            <div class="notification-icon">
+                ✦
+            </div>
+
+            <div>
+                <p>{{ notification.message }}</p>
+
+                <small>
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </small>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="notification-empty">
+            <h3>No notifications yet.</h3>
+            <p>Your updates will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Stories | Writora{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <p class="eyebrow">YOUR WRITING JOURNEY</p>
+
+    <h1>My Stories</h1>
+
+    <p>Every story you have shared with Writora.</p>
+
+    <div class="recent-section">
+
+        {% for blog in blogs %}
+
+        <div class="story-row">
+
+            <div>
+                <h3>{{ blog.title }}</h3>
+
+                <p>{{ blog.category }}</p>
+
+                <small>
+                    {{ blog.created_at|date:"d M Y" }}
+                </small>
+            </div>
+
+            <span class="status {{ blog.status }}">
+                {{ blog.get_status_display }}
+            </span>
+
+            <div class="story-actions">
+
+                <a href="{% url 'edit_blog' blog.id %}">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete_blog' blog.id %}">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <h3>No stories yet!</h3>
+            <p>Start writing your first story.</p>
+
+            <a href="{% url 'create_blog' %}"
+               class="create-btn">
+                Write a Story
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

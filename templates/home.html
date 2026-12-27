@@ -1,0 +1,188 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Writora | Stories Worth Sharing{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+        <p class="eyebrow">A HOME FOR EVERY STORY</p>
+
+        <h1>
+            Words have the power
+            to <span>inspire.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover thoughtful stories, fresh perspectives
+            and creative voices from the Writora community.
+        </p>
+
+        <a href="{% url 'create_blog' %}" class="create-btn">
+            Share Your Story →
+        </a>
+    </div>
+
+    <div class="hero-decoration">
+        <span>W</span>
+        <p>WRITE · INSPIRE · CONNECT</p>
+    </div>
+
+</section>
+
+
+<section class="featured-section">
+
+    <div class="featured-heading">
+        <div>
+            <p class="eyebrow">THE WRITORA COLLECTION</p>
+            <h2>Stories to explore.</h2>
+            <p>Ideas and experiences worth your time.</p>
+        </div>
+    </div>
+
+
+<div class="search-container">
+
+    <form method="GET" action="{% url 'home' %}">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search stories..."
+            value="{{ query }}"
+        >
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="category-filter">
+
+    <a href="{% url 'home' %}"
+       class="{% if not selected_category %}active{% endif %}">
+        All Stories
+    </a>
+
+    {% for category in categories %}
+
+        <a href="?category={{ category|urlencode }}"
+           class="{% if selected_category == category %}active{% endif %}">
+            {{ category }}
+        </a>
+
+    {% endfor %}
+
+</div>
+
+
+    <div class="blog-grid">
+
+        {% for blog in blogs %}
+
+        <a href="{% url 'blog_detail' blog.id %}"
+           class="public-blog-card blog-card-link">
+            {% if blog.image %}
+                <img
+                    src="{{ blog.image.url }}"
+                    alt="{{ blog.title }}"
+                    class="blog-cover"
+                >
+            {% else %}
+                <div class="blog-placeholder">
+                    <span>W</span>
+                </div>
+            {% endif %}
+
+            <div class="blog-card-content">
+
+                <p class="blog-category">
+                    {{ blog.category }}
+                </p>
+
+                <h3>{{ blog.title }}</h3>
+
+                <p class="blog-excerpt">
+                    {{ blog.content|truncatewords:22 }}
+                </p>
+
+                <div class="blog-meta">
+                    <span>By {{ blog.author.username }}</span>
+                    <span>♥ {{ blog.likes.count }} likes</span>
+                    <span>
+                        {{ blog.created_at|date:"d M Y" }}
+                    </span>
+                </div>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <div class="homepage-empty">
+            <h3>Something wonderful is waiting to be written.</h3>
+            <p>Our collection is growing. Check back soon!</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+{% if page_obj.has_other_pages %}
+
+<div class="pagination-container">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}&category={{ selected_category|urlencode }}"
+           class="page-btn">
+            ← Previous
+        </a>
+    {% endif %}
+
+    <div class="page-numbers">
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if page_obj.number == num %}
+
+                <span class="page-number active">
+                    {{ num }}
+                </span>
+
+            {% else %}
+
+                <a href="?page={{ num }}&q={{ query|urlencode }}&category={{ selected_category|urlencode }}"
+                   class="page-number">
+                    {{ num }}
+                </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}&category={{ selected_category|urlencode }}"
+           class="page-btn">
+            Next →
+        </a>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+{% endblock %}

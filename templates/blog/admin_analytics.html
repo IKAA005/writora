@@ -1,0 +1,88 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Admin Analytics | Writora{% endblock %}
+
+{% block content %}
+
+<div class="analytics-container">
+
+    <div class="analytics-heading">
+        <p class="eyebrow">WRITORA MANAGEMENT</p>
+        <h1>Admin Analytics</h1>
+        <p>Overview of your blogging platform.</p>
+    </div>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <span>Total Users</span>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Total Blogs</span>
+            <h2>{{ total_blogs }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Approved Blogs</span>
+            <h2>{{ approved_blogs }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Pending Blogs</span>
+            <h2>{{ pending_blogs }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Rejected Blogs</span>
+            <h2>{{ rejected_blogs }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Total Comments</span>
+            <h2>{{ total_comments }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Total Likes</span>
+            <h2>{{ total_likes }}</h2>
+        </div>
+
+    </div>
+
+    <div class="recent-blogs">
+
+        <h2>Recent Submissions</h2>
+
+        <div class="recent-blog-list">
+
+            {% for blog in recent_blogs %}
+
+            <div class="recent-blog-item">
+
+                <div>
+                    <h3>{{ blog.title }}</h3>
+                    <p>By {{ blog.author.username }}</p>
+                </div>
+
+                <span class="status {{ blog.status }}">
+                    {{ blog.get_status_display }}
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <p>No blog submissions yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

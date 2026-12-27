@@ -1,0 +1,161 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ blog.title }} | Writora{% endblock %}
+
+{% block content %}
+
+<article class="article-page">
+
+    <a href="{% url 'home' %}" class="back-link">
+        ← Back to stories
+    </a>
+
+    <header class="article-header">
+
+        <p class="article-category">
+            {{ blog.category }}
+        </p>
+
+        <h1>{{ blog.title }}</h1>
+
+        <div class="article-author">
+            <span>Written by {{ blog.author.username }}</span>
+            <span>{{ blog.created_at|date:"d F Y" }}</span>
+        </div>
+
+    </header>
+
+    {% if blog.image %}
+        <img
+            src="{{ blog.image.url }}"
+            class="article-cover"
+            alt="{{ blog.title }}"
+        >
+    {% endif %}
+
+    <div class="article-content">
+        {{ blog.content|linebreaks }}
+    </div>
+
+
+    <div class="like-section">
+
+         {% if user.is_authenticated %}
+
+            <form method="POST"
+                  action="{% url 'toggle_like' blog.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="like-button {% if liked %}liked{% endif %}">
+
+                    {% if liked %}
+                        ♥ Liked
+                    {% else %}
+                        ♡ Like this story
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                <a href="{% url 'login' %}">Log in</a>
+                to like this story.
+            </p>
+
+        {% endif %}
+
+        <p class="like-count">
+            ♥ {{ like_count }} likes
+        </p>
+
+    </div>
+
+
+
+    <section class="comments-section">
+
+        <h2>Share Your Thoughts</h2>
+
+        <p class="comments-subtitle">
+            Join the conversation about this story.
+        </p>
+
+        {% if user.is_authenticated %}
+
+            <form method="POST"
+                  action="{% url 'add_comment' blog.id %}"
+                  class="comment-form">
+
+                {% csrf_token %}
+
+                {{ form.content }}
+
+                <button type="submit" class="comment-submit">
+                    Post Comment →
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                Please <a href="{% url 'login' %}">log in</a>
+                to leave a comment.
+            </p>
+
+        {% endif %}
+
+        <div class="comment-list">
+
+            <h3>Comments ({{ comments|length }})</h3>
+
+            {% for comment in comments %}
+
+                <div class="comment-card">
+
+                    <div class="comment-avatar">
+                        {{ comment.author.username|first|upper }}
+                    </div>
+
+                    <div class="comment-details">
+
+                        <strong>{{ comment.author.username }}</strong>
+
+                        <small>
+                            {{ comment.created_at|date:"d M Y" }}
+                        </small>
+
+                        <p>{{ comment.content|linebreaks }}</p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="no-comments">
+                    No comments yet. Be the first to share your thoughts!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <footer class="article-footer">
+        <p>Thank you for reading.</p>
+        <h2>Keep discovering. Keep writing.</h2>
+        <a href="{% url 'home' %}">Explore more stories →</a>
+    </footer>
+
+</article>
+
+{% endblock %}

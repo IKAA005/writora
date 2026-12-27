@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Story | Writora{% endblock %}
+
+{% block content %}
+
+<div class="editor-container">
+
+    <div class="editor-heading">
+        <p class="eyebrow">REFINE YOUR STORY</p>
+        <h1>Edit Your Story</h1>
+        <p>Make your words even better.</p>
+    </div>
+
+    <div class="editor-card">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="editor-field">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="submit-story">
+                Save Changes →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

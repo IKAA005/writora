@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Writora{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <p class="eyebrow">WRITORA MANAGEMENT</p>
+
+    <h1>Editorial Dashboard</h1>
+
+    <p>Review stories and manage your community.</p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Stories</span>
+            <h2>{{ total_blogs }}</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <span>Pending</span>
+            <h2>{{ pending_blogs }}</h2>
+        </div>
+
+        <div class="stat-card approved">
+            <span>Approved</span>
+            <h2>{{ approved_blogs }}</h2>
+        </div>
+
+        <div class="stat-card rejected">
+            <span>Rejected</span>
+            <h2>{{ rejected_blogs }}</h2>
+        </div>
+
+        <div class="analytics-link">
+            <a href="{% url 'admin_analytics' %}">
+                View Analytics Dashboard →
+            </a>
+        </div>
+    </div>
+
+    <div class="recent-section">
+
+        <h2>Submitted Stories</h2>
+
+        {% for blog in blogs %}
+
+        <div class="story-row">
+
+            <div>
+                <h3>{{ blog.title }}</h3>
+
+                <p>Category: {{ blog.category }}</p>
+
+                <small>
+                    Author: {{ blog.author.username }}
+                </small>
+            </div>
+
+            <div>
+
+                <span class="status {{ blog.status }}">
+                    {{ blog.get_status_display }}
+                </span>
+
+                {% if blog.status == 'pending' %}
+
+                <form method="POST"
+                      action="{% url 'approve_blog' blog.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="approve-btn">
+                        Approve
+                    </button>
+                </form>
+
+                <form method="POST"
+                      action="{% url 'reject_blog' blog.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="reject-btn">
+                        Reject
+                    </button>
+                </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <h3>No submissions yet.</h3>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

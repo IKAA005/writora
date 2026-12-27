@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Write a Story | Writora{% endblock %}
+
+{% block content %}
+
+<div class="editor-container">
+
+    <div class="editor-heading">
+        <p class="eyebrow">THE WRITORA EDITOR</p>
+        <h1>Your story deserves to be heard.</h1>
+        <p>Write something meaningful. Share something wonderful.</p>
+    </div>
+
+    <div class="editor-card">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="editor-field">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="submission-note">
+                <strong>Before your story goes live</strong>
+                <p>
+                    Your submission will be reviewed by
+                    the Writora admin before appearing publicly.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-story">
+                Submit for Approval →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
