@@ -22,6 +22,11 @@ from . import views
 
 urlpatterns = [
     path(
+        'about-us/',
+        views.about_us,
+        name='about_us'
+    ),
+    path(
         'comment/<int:blog_id>/',
         views.add_comment,
         name='add_comment'

@@ -1546,3 +1546,826 @@ button {
         flex-direction: column;
     }
 }
+
+
+/* =================================
+   WRITORA ABOUT US PAGE
+================================= */
+
+.about-page {
+    background: #f5f2eb;
+    color: #263c35;
+    padding: 65px 7%;
+    font-family: inherit;
+}
+
+/* HERO */
+
+.about-hero {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.about-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #a66e50;
+    font-weight: 600;
+}
+
+.about-hero h1 {
+    font-size: clamp(48px, 8vw, 105px);
+    font-weight: 400;
+    letter-spacing: -5px;
+    margin: 35px 0;
+}
+
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    border-top: 1px solid #d7d0c4;
+    padding-top: 25px;
+    line-height: 1.9;
+    color: #66665f;
+}
+
+/* MAIN IMAGE */
+
+.about-main-image {
+    min-height: 420px;
+    margin: 55px auto;
+    max-width: 1100px;
+    background:
+        linear-gradient(
+            to top,
+            rgba(20, 30, 25, 0.65),
+            transparent
+        ),
+        url("https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1600")
+        center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 45px;
+    color: white;
+}
+
+.about-image-text span {
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.about-image-text h2 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 400;
+    max-width: 600px;
+}
+
+/* VISION AND MISSION */
+
+.about-inside {
+    max-width: 1100px;
+    margin: 80px auto;
+}
+
+.about-inside > h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+.about-inside > h2 em {
+    font-style: italic;
+}
+
+.about-info-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 2fr;
+    gap: 25px;
+    align-items: start;
+    padding: 28px 0;
+    border-top: 1px solid #d7d0c4;
+}
+
+.about-info-row span {
+    color: #a66e50;
+    font-size: 13px;
+}
+
+.about-info-row h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.about-info-row p {
+    color: #77736d;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* FEATURES */
+
+.about-why {
+    max-width: 1100px;
+    margin: 100px auto;
+    padding: 55px 0;
+    border-top: 1px solid #d7d0c4;
+}
+
+.about-why > h2 {
+    font-size: clamp(28px, 5vw, 55px);
+    font-weight: 400;
+    margin: 25px 0 45px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.about-features div {
+    border-top: 1px solid #bdb5a9;
+    padding-top: 20px;
+}
+
+.about-features h3 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.about-features p {
+    color: #77736d;
+    line-height: 1.8;
+}
+
+/* ENDING */
+
+.about-ending {
+    background: #263c35;
+    color: #f5f2eb;
+    text-align: center;
+    padding: 90px 25px;
+    margin-top: 70px;
+}
+
+.about-ending > p {
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: #d6b79f;
+}
+
+.about-ending h2 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 400;
+    max-width: 750px;
+    margin: 25px auto 35px;
+}
+
+.about-ending a {
+    display: inline-block;
+    color: #f5f2eb;
+    text-decoration: none;
+    border-bottom: 1px solid #d6b79f;
+    padding-bottom: 8px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .about-page {
+        padding: 40px 6%;
+    }
+
+    .about-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .about-intro,
+    .about-features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-info-row {
+        grid-template-columns: 40px 1fr;
+        gap: 15px;
+    }
+
+    .about-info-row p {
+        grid-column: 2;
+    }
+
+    .about-main-image {
+        min-height: 300px;
+        padding: 25px;
+    }
+}
+
+
+/* ABOUT US PAGE */
+
+.about-section {
+    max-width: 1150px;
+    margin: 80px auto;
+    padding: 60px 40px;
+    color: #263b35;
+}
+
+.about-section .eyebrow {
+    color: #a66b4e;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.about-section h1 {
+    font-size: 65px;
+    font-weight: 400;
+    margin: 25px 0;
+    letter-spacing: 2px;
+}
+
+.about-intro {
+    max-width: 650px;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #777;
+}
+
+.vision-content {
+    margin-top: 90px;
+    padding: 45px;
+    background: #f5f1e9;
+    border-radius: 12px;
+}
+
+.vision-content h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.vision-content p {
+    font-size: 16px;
+    line-height: 2;
+    color: #666;
+    max-width: 800px;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 35px 20px;
+        margin: 30px auto;
+    }
+
+    .about-section h1 {
+        font-size: 42px;
+    }
+
+    .vision-content {
+        padding: 25px;
+        margin-top: 50px;
+    }
+}
+
+/* =================================
+   WRITORA - EDITORIAL ABOUT PAGE
+================================= */
+
+.writora-about {
+    background: #d8d0c8;
+    color: #34291f;
+    padding: 0 7%;
+    font-family: Georgia, serif;
+}
+
+/* HEADER */
+
+.writora-about-header {
+    text-align: center;
+    padding: 55px 20px;
+    border-bottom: 1px solid #b7aaa0;
+}
+
+.writora-about-header h1 {
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 12px;
+    margin: 0;
+}
+
+.writora-about-header p {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+/* VISION AND MISSION */
+
+.writora-editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 380px;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.editorial-image {
+    min-height: 380px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+}
+
+.editorial-image span {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.vision-image {
+    background-image:
+    linear-gradient(#0002, #0005),
+    url("https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000");
+}
+
+.mission-image {
+    background-image:
+    linear-gradient(#0002, #0005),
+    url("https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1000");
+}
+
+.editorial-content {
+    background: #66503f;
+    color: #f6f0e8;
+    padding: 65px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.editorial-number {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #bca994;
+}
+
+.editorial-content h2 {
+    font-size: 35px;
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.editorial-content p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #eee4d9;
+}
+
+/* WHY WRITORA */
+
+.writora-why {
+    max-width: 1100px;
+    margin: 90px auto;
+    padding: 55px 0;
+    border-top: 1px solid #b7aaa0;
+}
+
+.writora-why h2 {
+    font-size: 42px;
+    line-height: 1.3;
+    font-weight: 400;
+    margin: 25px 0 50px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.why-grid div {
+    border-top: 1px solid #a99a8e;
+    padding-top: 20px;
+}
+
+.why-grid span {
+    font-size: 12px;
+    color: #98765d;
+}
+
+.why-grid h3 {
+    font-size: 21px;
+    font-weight: 400;
+    margin: 18px 0 12px;
+}
+
+.why-grid p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #675b51;
+}
+
+/* ENDING */
+
+.writora-about-ending {
+    background: #66503f;
+    color: #f6f0e8;
+    text-align: center;
+    padding: 85px 20px;
+    margin: 0 -8.15%;
+}
+
+.writora-about-ending p {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.writora-about-ending h2 {
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 25px 0;
+}
+
+.writora-about-ending a {
+    display: inline-block;
+    color: #f6f0e8;
+    text-decoration: none;
+    border-bottom: 1px solid #c6ad98;
+    padding-bottom: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .writora-editorial {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-layout .editorial-content {
+        order: 2;
+    }
+
+    .mission-layout .mission-image {
+        order: 1;
+    }
+
+    .editorial-image {
+        min-height: 280px;
+    }
+
+    .editorial-content {
+        padding: 40px 25px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .writora-why h2 {
+        font-size: 32px;
+    }
+
+    .writora-about-ending h2 {
+        font-size: 35px;
+    }
+
+}
+
+/* Dark Mode Toggle Button */
+.theme-toggle {
+    background: #34291f;
+    color: #ffffff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    background: #665344;
+}
+
+/* Dark Mode Theme */
+body.dark-mode {
+    background-color: #171717;
+    color: #f1f1f1;
+}
+
+body.dark-mode main {
+    background-color: #171717;
+    color: #f1f1f1;
+}
+
+body.dark-mode .navbar {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+body.dark-mode .navbar a {
+    color: #ffffff;
+}
+
+body.dark-mode .footer {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+/* =================================
+   WRITORA - MACOS GLOSSY FINISH
+================================= */
+
+body {
+    background:
+        radial-gradient(circle at 15% 10%,
+        rgba(255, 255, 255, 0.8), transparent 35%),
+        linear-gradient(135deg, #f5f1ec, #e5ddd5);
+    background-attachment: fixed;
+}
+
+/* Glass-style navigation bar */
+.navbar {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 30px rgba(50, 35, 25, 0.10);
+}
+
+/* Glossy buttons */
+button,
+.join-button,
+.theme-toggle {
+    background: linear-gradient(
+        145deg,
+        #80634e,
+        #4d382a
+    );
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 5px 15px rgba(60, 40, 25, 0.20),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.join-button:hover,
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(60, 40, 25, 0.25);
+}
+
+/* Smooth page appearance */
+main {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode glossy background */
+body.dark-mode {
+    background:
+        radial-gradient(circle at 15% 10%,
+        rgba(110, 90, 75, 0.18), transparent 40%),
+        linear-gradient(135deg, #171717, #292522);
+    background-attachment: fixed;
+}
+
+body.dark-mode .navbar {
+    background: rgba(35, 35, 35, 0.78);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+/* =================================
+   WRITORA - PREMIUM GLASS CARDS
+================================= */
+
+/* Blog cards */
+.blog-card,
+.post-card,
+.profile-container,
+.notification-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 18px;
+    box-shadow:
+        0 12px 35px rgba(50, 40, 30, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Hover shine */
+.blog-card:hover,
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(50, 40, 30, 0.15);
+}
+
+/* Form fields */
+input,
+textarea,
+select {
+    border: 1px solid rgba(130, 110, 90, 0.25);
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #a88769;
+    box-shadow: 0 0 0 4px rgba(168, 135, 105, 0.13);
+}
+
+/* Dark glass cards */
+body.dark-mode .blog-card,
+body.dark-mode .post-card,
+body.dark-mode .profile-container,
+body.dark-mode .notification-card {
+    background: rgba(45, 45, 45, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f3eee8;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #292929;
+    color: white;
+    border-color: #555;
+}
+
+
+/* WRITORA - SOFT GLOW AND SMOOTH FINISH */
+
+.logo {
+    transition: all 0.35s ease;
+}
+
+.logo:hover {
+    text-shadow: 0 0 12px rgba(168, 135, 105, 0.5);
+    transform: scale(1.04);
+}
+
+.logo span {
+    color: #a88769;
+    text-shadow: 0 0 10px rgba(168, 135, 105, 0.4);
+}
+
+a {
+    transition: color 0.3s ease;
+}
+
+.blog-card,
+.post-card,
+.profile-container,
+.notification-card {
+    transition: all 0.35s ease;
+}
+
+body,
+.navbar,
+main,
+.footer {
+    transition: background-color 0.35s ease,
+                color 0.35s ease;
+}
+
+
+
+/* =================================
+   WRITORA CATEGORY DROPDOWN
+================================= */
+
+.category-dropdown {
+    display: flex;
+    justify-content: center;
+    margin: 35px auto 45px;
+}
+
+.category-menu {
+    width: 280px;
+    position: relative;
+    z-index: 10;
+}
+
+.category-menu summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 22px;
+    background: #203b30;
+    color: #fff;
+    border-radius: 14px;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 25px rgba(25, 50, 40, 0.15);
+    transition: 0.3s ease;
+}
+
+.category-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-menu summary:hover {
+    background: #315342;
+    transform: translateY(-2px);
+}
+
+.category-menu[open] summary {
+    border-radius: 14px 14px 0 0;
+}
+
+.category-arrow {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.category-menu[open] .category-arrow {
+    transform: rotate(180deg);
+}
+
+.category-options {
+    background: #fffefa;
+    border: 1px solid #e8e1d7;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.09);
+}
+
+.category-options a {
+    display: block;
+    padding: 15px 22px;
+    color: #263c32;
+    text-decoration: none;
+    border-bottom: 1px solid #eee9e1;
+    transition: 0.25s ease;
+}
+
+.category-options a:hover {
+    background: #f1eee7;
+    padding-left: 30px;
+}
+
+.category-options a.active {
+    background: #e8eee8;
+    color: #a66b4e;
+    font-weight: 700;
+}
+
+.category-options a:last-child {
+    border-bottom: none;
+}
+
+
+/* NOTIFICATION NAVIGATION */
+
+.notification-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    position: relative;
+}
+
+.notification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 50px;
+    background: #b87555;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}

@@ -20,6 +20,8 @@ class BlogPost(models.Model):
 
     content = models.TextField()
 
+    views = models.PositiveIntegerField(default=0)
+
     image = models.ImageField(
         upload_to='blog_images/',
         blank=True,

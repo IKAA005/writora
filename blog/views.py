@@ -116,6 +116,7 @@ def approve_blog(request, blog_id):
             user=blog.author,
             message=f'Your blog "{blog.title}" has been approved!'
         )
+        print("NOTIFICATION CREATED FOR:", blog.author.username)
 
         messages.success(
             request,
@@ -252,6 +253,9 @@ def blog_detail(request, blog_id):
         ).exists()
 
     like_count = blog.likes.count()
+
+    blog.views += 1
+    blog.save(update_fields=['views'])
 
     return render(
         request,
@@ -463,3 +467,5 @@ def admin_analytics(request):
         'blog/admin_analytics.html',
         context
     )
+def about_us(request):
+    return render(request, 'about_us.html')

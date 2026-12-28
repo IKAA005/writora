@@ -64,23 +64,41 @@
 </div>
 
 
-<div class="category-filter">
 
-    <a href="{% url 'home' %}"
-       class="{% if not selected_category %}active{% endif %}">
-        All Stories
-    </a>
+<div class="category-dropdown">
 
-    {% for category in categories %}
+    <details class="category-menu">
 
-        <a href="?category={{ category|urlencode }}"
-           class="{% if selected_category == category %}active{% endif %}">
-            {{ category }}
-        </a>
+        <summary>
+            <span>
+                <i class="category-menu-icon">☷</i>
+                Explore Categories
+            </span>
+            <span class="category-arrow">⌄</span>
+        </summary>
 
-    {% endfor %}
+        <div class="category-options">
+
+            <a href="{% url 'home' %}?q={{ query|urlencode }}"
+               class="{% if not selected_category %}active{% endif %}">
+                All Stories
+            </a>
+
+            {% for category in categories %}
+
+                <a href="?category={{ category|urlencode }}&q={{ query|urlencode }}"
+                   class="{% if selected_category == category %}active{% endif %}">
+                    {{ category }}
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </details>
 
 </div>
+
 
 
     <div class="blog-grid">
@@ -119,6 +137,7 @@
                     <span>
                         {{ blog.created_at|date:"d M Y" }}
                     </span>
+                    <span>👁️ {{ blog.views }} views</span>
                 </div>
 
             </div>

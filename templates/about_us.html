@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About Us | Writora{% endblock %}
+
+{% block content %}
+
+<section class="writora-about">
+
+    <!-- PAGE HEADING -->
+    <header class="writora-about-header">
+        <h1>WRITORA</h1>
+        <p>WHERE EVERY STORY FINDS A VOICE</p>
+    </header>
+
+    <!-- VISION SECTION -->
+    <section class="writora-editorial vision-layout">
+
+        <div class="editorial-image vision-image">
+            <span>THE ART OF STORYTELLING</span>
+        </div>
+
+        <div class="editorial-content">
+            <span class="editorial-number">01 — OUR PURPOSE</span>
+
+            <h2>Our Vision</h2>
+
+            <p>
+                We envision a world where every voice matters
+                and every story has a place. Writora aims to
+                create a space where imagination grows,
+                ideas flourish and people connect through
+                the power of words.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section class="writora-editorial mission-layout">
+
+        <div class="editorial-content">
+            <span class="editorial-number">02 — OUR PROMISE</span>
+
+            <h2>Our Mission</h2>
+
+            <p>
+                Our mission is to make storytelling accessible
+                to everyone. We provide a welcoming platform
+                where writers can share their creativity,
+                readers can discover new perspectives and
+                meaningful ideas can inspire others.
+            </p>
+        </div>
+
+        <div class="editorial-image mission-image">
+            <span>IDEAS INTO STORIES</span>
+        </div>
+
+    </section>
+
+    <!-- WHY WRITORA -->
+    <section class="writora-why">
+
+        <span class="editorial-number">03 — WHY WRITORA</span>
+
+        <h2>More than words.<br>
+            A world of possibilities.</h2>
+
+        <div class="why-grid">
+
+            <div>
+                <span>01</span>
+                <h3>Express Yourself</h3>
+                <p>
+                    Share your thoughts, creativity and
+                    experiences through writing.
+                </p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Discover Ideas</h3>
+                <p>
+                    Explore interesting stories and
+                    discover fresh perspectives.
+                </p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Build Connections</h3>
+                <p>
+                    Connect with a community that
+                    appreciates the power of stories.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ENDING -->
+    <section class="writora-about-ending">
+
+        <p>EVERY VOICE HAS A STORY</p>
+
+        <h2>Let your words<br>leave a mark.</h2>
+
+        <a href="{% url 'home' %}">
+            EXPLORE WRITORA →
+        </a>
+
+    </section>
+
+</section>
+
+{% endblock %}

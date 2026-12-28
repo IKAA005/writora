@@ -20,14 +20,21 @@
     <a href="/" class="logo">Writora<span>.</span></a>
 
     <nav class="nav-links">
+        <button id="theme-toggle" class="theme-toggle"
+                type="button" aria-label="Toggle dark mode">
+            🌙 Dark Mode
+        </button>
+
         <a href="/">Home</a>
 
         {% if user.is_authenticated %}
             <a href="{% url 'user_dashboard' %}">
                Dashboard
             </a>
-            <a href="{% url 'notifications' %}">
-                Notifications
+            
+            <a href="{% url 'notifications' %}" class="notification-nav-link">
+                <span>Notifications</span>
+
                 {% if unread_notification_count > 0 %}
                     <span class="notification-badge">
                         {{ unread_notification_count }}
@@ -35,6 +42,8 @@
                 {% endif %}
             </a>
 
+
+            <a href="{% url 'about_us' %}">About Us</a>
             <a href="{% url 'my_blogs' %}">My Stories</a>
             <a href="{% url 'profile' %}">My Profile</a>
 
@@ -77,6 +86,37 @@
         © 2026 Writora. All rights reserved.
     </p>
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const themeToggle = document.getElementById("theme-toggle");
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("writora-theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+
+    // Switch theme
+    themeToggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            localStorage.setItem("writora-theme", "dark");
+            themeToggle.textContent = "☀️ Light Mode";
+        } else {
+            localStorage.setItem("writora-theme", "light");
+            themeToggle.textContent = "🌙 Dark Mode";
+        }
+
+    });
+
+});
+</script>
 
 </body>
 </html>
