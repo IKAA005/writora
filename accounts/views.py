@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from blog.models import Notification
 
 from .forms import RegisterForm
 
@@ -18,6 +19,11 @@ def register(request):
             user = form.save()
 
             login(request, user)
+
+            Notification.objects.create(
+                user=user,
+                message='Welcome to Writora! Your account has been created.'
+            )
 
             messages.success(
                 request,

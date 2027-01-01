@@ -17,28 +17,30 @@
 
         {% for notification in notifications %}
 
-        {% if not notification.is_read %}
-            <form method="POST"
-                  action="{% url 'mark_notification_read' notification.id %}">
-                {% csrf_token %}
-                <button type="submit">Mark as Read</button>
-            </form>
-        {% else %}
-            <small>Read</small>
-        {% endif %}
-
-        <div class="notification-card">
+        <div class="notification-card{% if not notification.is_read %} unread{% endif %}">
 
             <div class="notification-icon">
                 ✦
             </div>
 
-            <div>
+            <div class="notification-content">
                 <p>{{ notification.message }}</p>
 
                 <small>
                     {{ notification.created_at|date:"d M Y, h:i A" }}
                 </small>
+
+                {% if not notification.is_read %}
+                    <form method="POST"
+                          action="{% url 'mark_notification_read' notification.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="notification-read-button">
+                            Mark as Read
+                        </button>
+                    </form>
+                {% else %}
+                    <small class="notification-read-label">Read</small>
+                {% endif %}
             </div>
 
         </div>

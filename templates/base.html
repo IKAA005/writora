@@ -33,10 +33,11 @@
             </a>
             
             <a href="{% url 'notifications' %}" class="notification-nav-link">
+                <span class="notification-icon-link" aria-hidden="true">🔔</span>
                 <span>Notifications</span>
 
                 {% if unread_notification_count > 0 %}
-                    <span class="notification-badge">
+                    <span class="notification-badge" aria-label="{{ unread_notification_count }} unread notifications">
                         {{ unread_notification_count }}
                     </span>
                 {% endif %}

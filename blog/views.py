@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import F, Q
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import get_object_or_404
 from django.contrib import messages
@@ -14,6 +14,7 @@ from .models import Like
 from django.views.decorators.http import require_POST
 from django.shortcuts import render
 from .models import BlogPost
+from .models import BlogView
 
 
 @login_required
@@ -254,8 +255,17 @@ def blog_detail(request, blog_id):
 
     like_count = blog.likes.count()
 
-    blog.views += 1
-    blog.save(update_fields=['views'])
+    if request.user.is_authenticated:
+        _, created = BlogView.objects.get_or_create(
+            blog=blog,
+            user=request.user
+        )
+
+        if created:
+            BlogPost.objects.filter(pk=blog.pk).update(
+                views=F('views') + 1
+            )
+            blog.views += 1
 
     return render(
         request,

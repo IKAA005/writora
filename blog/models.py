@@ -100,6 +100,32 @@ class Like(models.Model):
     def __str__(self):
         return f'{self.user.username} likes {self.blog.title}'
 
+
+class BlogView(models.Model):
+
+    blog = models.ForeignKey(
+        BlogPost,
+        on_delete=models.CASCADE,
+        related_name='blog_views'
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='blog_views'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['blog', 'user'],
+                name='unique_blog_user_view'
+            )
+        ]
+
+
 class Notification(models.Model):
     user = models.ForeignKey(
         User,

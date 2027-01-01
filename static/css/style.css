@@ -1359,6 +1359,29 @@ button {
     line-height: 1.6;
 }
 
+.notification-card.unread {
+    border-left: 4px solid #c45d3a;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-read-button {
+    margin-top: 10px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #263a32;
+    color: #fff;
+    cursor: pointer;
+}
+
+.notification-read-label {
+    margin-top: 10px;
+    color: #89847b;
+}
+
 .notification-card small {
     color: #89847b;
     display: block;
@@ -2354,6 +2377,11 @@ main,
     align-items: center;
     gap: 7px;
     position: relative;
+}
+
+.notification-icon-link {
+    display: inline-flex;
+    font-size: 17px;
 }
 
 .notification-badge {
